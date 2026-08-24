@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Smartphone } from 'lucide-react'
 import PageShell from '../layout/PageShell'
 import { useAuth } from '../src/context/AuthContext'
 import { getErrorMessage, userApi } from '../src/lib/api'
@@ -143,18 +144,24 @@ const Login = () => {
                   <span className="inp rounded-xl px-3 py-3 text-sm mono text-gray-500 flex items-center shrink-0">
                     +91
                   </span>
-                  <input
-                    type="tel"
-                    value={mobile}
-                    onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                    maxLength={10}
-                    pattern="[6-9][0-9]{9}"
-                    placeholder="98765 43210"
-                    className="inp w-full rounded-xl px-4 py-3 text-sm mono"
-                    required
-                    autoComplete="tel-national"
-                    inputMode="numeric"
-                  />
+                  <div className="relative min-w-0 flex-1">
+                    <input
+                      type="tel"
+                      value={mobile}
+                      onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      maxLength={10}
+                      pattern="[6-9][0-9]{9}"
+                      placeholder="98765 43210"
+                      className="inp w-full rounded-xl py-3 pl-4 pr-11 text-sm mono"
+                      required
+                      autoComplete="tel-national"
+                      inputMode="numeric"
+                    />
+                    <Smartphone
+                      className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-gray-400"
+                      aria-hidden
+                    />
+                  </div>
                 </div>
               </div>
               <button

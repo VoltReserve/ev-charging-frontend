@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Lock, Mail } from 'lucide-react'
 import PageShell from '../layout/PageShell'
 import { useAuth } from '../src/context/AuthContext'
 import { adminApi, getErrorMessage } from '../src/lib/api'
@@ -51,25 +52,39 @@ const AdminLogin = () => {
             <label className="block label-text text-xs mono uppercase tracking-widest mb-2">
               Email
             </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="inp w-full rounded-xl px-4 py-3 text-sm"
-              required
-            />
+            <div className="relative">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@example.com"
+                className="inp w-full rounded-xl py-3 pl-4 pr-11 text-sm"
+                required
+              />
+              <Mail
+                className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-gray-400"
+                aria-hidden
+              />
+            </div>
           </div>
           <div>
             <label className="block label-text text-xs mono uppercase tracking-widest mb-2">
               Password
             </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="inp w-full rounded-xl px-4 py-3 text-sm"
-              required
-            />
+            <div className="relative">
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="inp w-full rounded-xl py-3 pl-4 pr-11 text-sm"
+                required
+              />
+              <Lock
+                className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-gray-400"
+                aria-hidden
+              />
+            </div>
           </div>
           <button
             type="submit"
