@@ -136,4 +136,6 @@ export const adminApi = {
   createAdmin: (payload) => adminHttp.post('/api/admin/admins', payload),
   exportCsv: () => downloadAdminFile('/api/admin/reports/export/csv', 'bookings_report.csv'),
   exportExcel: () => downloadAdminFile('/api/admin/reports/export/excel', 'Bookings_Report.xlsx'),
+  askAssistant: (question, { isFirstMessage = false, lastCollection = null } = {}) =>
+    adminHttp.post('/api/admin/assistant', { question, isFirstMessage, lastCollection }),
 }

@@ -13,6 +13,7 @@ import Users from '../pages/admin/Users.jsx'
 import Bookings from '../pages/admin/Bookings.jsx'
 import Reports from '../pages/admin/Reports.jsx'
 import Settings from '../pages/admin/Settings.jsx'
+import Assistant from '../pages/admin/Assistant.jsx'
 import { useAuth } from './context/AuthContext.jsx'
 
 const RequireAdmin = ({ children }) => {
@@ -48,6 +49,7 @@ function App() {
           <Route path="users" element={<Users />} />
           <Route path="bookings" element={<Bookings />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="assistant" element={<Assistant />} />
           <Route path="settings" element={<Settings />} />
         </Route>
 

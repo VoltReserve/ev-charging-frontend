@@ -464,6 +464,19 @@ body {
   border: 1px solid var(--border);
 }
 
+.admin-stat-card {
+  background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 42%, #f0fdf4 100%);
+  border-color: var(--accent-muted);
+  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.04);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.admin-stat-card:hover {
+  border-color: #86efac;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.1);
+  transform: translateY(-1px);
+}
+
 .admin-quick-link {
   display: block;
   transition: border-color 0.2s, box-shadow 0.2s;

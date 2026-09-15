@@ -10,9 +10,14 @@ export const SkeletonAvatar = ({ className = 'size-10 rounded-full' }) => (
 
 export const SkeletonStatCard = () => (
   <div className="admin-stat-card rounded-xl p-5">
-    <Skeleton className="h-3 w-20" />
-    <Skeleton className="mt-3 h-8 w-16" />
-    <Skeleton className="mt-2 h-3 w-28" />
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex-1">
+        <Skeleton className="h-3 w-20" />
+        <Skeleton className="mt-3 h-8 w-16" />
+        <Skeleton className="mt-2 h-3 w-28" />
+      </div>
+      <Skeleton className="size-11 shrink-0 rounded-xl" />
+    </div>
   </div>
 )
 

@@ -7,6 +7,7 @@ import {
   LogOut,
   PlugZap,
   Settings,
+  Sparkles,
   Users,
   Zap,
 } from 'lucide-react'
@@ -32,6 +33,7 @@ const NAV = [
   { to: '/admin/users', label: 'Users', icon: Users },
   { to: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
   { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
+  { to: '/admin/assistant', label: 'Volty', icon: Sparkles },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 

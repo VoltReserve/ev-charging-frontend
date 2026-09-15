@@ -8,6 +8,7 @@ const TITLES = {
   '/admin/users': 'Users',
   '/admin/bookings': 'Bookings',
   '/admin/reports': 'Reports',
+  '/admin/assistant': 'Volty',
   '/admin/settings': 'Settings',
 }
 
