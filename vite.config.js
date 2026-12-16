@@ -12,6 +12,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
@@ -42,12 +45,8 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        // Precache app shell only — do not cache /api responses
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/],
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
-        runtimeCaching: [],
       },
       devOptions: {
         enabled: false,

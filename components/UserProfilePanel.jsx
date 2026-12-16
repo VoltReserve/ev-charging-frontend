@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../src/context/AuthContext'
 import { getErrorMessage, userApi } from '../src/lib/api'
+import PushNotificationToggle from './PushNotificationToggle'
 
 const Avatar = ({ name }) => {
   const initials = (name || '?')
@@ -171,7 +172,8 @@ const UserProfilePanel = ({ onClose }) => {
           </button>
         </form>
 
-        <div className="mt-4 pt-4 border-t border-gray-200">
+        <div className="mt-4 space-y-4 border-t border-gray-200 pt-4">
+          <PushNotificationToggle role="user" compact />
           <button
             type="button"
             onClick={() => {

@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { setAuthToken } from '../lib/api'
+import { syncPushSubscription } from '../lib/pushNotifications'
 
 const STORAGE_KEY = 'ev-auth-session-v1'
 
@@ -22,6 +23,7 @@ export const AuthProvider = ({ children }) => {
     setAuthToken(session?.token ?? null)
     if (session) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
+      void syncPushSubscription(session.role)
     } else {
       localStorage.removeItem(STORAGE_KEY)
     }

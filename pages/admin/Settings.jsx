@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, Shield, ShieldCheck, UserPlus, Users } from 'lucide-react'
+import { Bell, LogOut, Shield, ShieldCheck, UserPlus, Users } from 'lucide-react'
 import { useAuth } from '../../src/context/AuthContext'
 import { adminApi, getErrorMessage, unwrapList } from '../../src/lib/api'
 import { SkeletonCard } from '../../components/ui/skeleton-blocks'
+import PushNotificationToggle from '../../components/PushNotificationToggle'
 
 const emptyForm = {
   name: '',
@@ -193,6 +194,19 @@ const Settings = () => {
       </section>
 
       <aside className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
+        <section className="admin-panel rounded-xl p-5 sm:p-6">
+          <div className="mb-4 flex items-start gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+              <Bell className="size-5" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-gray-900">Notifications</h2>
+              <p className="mt-1 text-xs text-gray-500">New and cancelled bookings</p>
+            </div>
+          </div>
+          <PushNotificationToggle role="admin" />
+        </section>
+
         <section className="admin-panel rounded-xl p-5 sm:p-6">
           <div className="mb-4 flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
