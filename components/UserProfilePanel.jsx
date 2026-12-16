@@ -173,6 +173,16 @@ const UserProfilePanel = ({ onClose }) => {
         </form>
 
         <div className="mt-4 space-y-4 border-t border-gray-200 pt-4">
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              navigate('/book/my-bookings')
+            }}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100"
+          >
+            My bookings
+          </button>
           <PushNotificationToggle role="user" compact />
           <button
             type="button"

@@ -6,6 +6,7 @@ import SelectStation from '../pages/SelectStation.jsx'
 import SelectCharger from '../pages/SelectCharger.jsx'
 import SelectSchedule from '../pages/SelectSchedule.jsx'
 import BookingSuccess from '../pages/BookingSuccess.jsx'
+import MyBookings from '../pages/MyBookings.jsx'
 import AdminLayout from '../layout/AdminLayout.jsx'
 import Dashboard from '../pages/admin/Dashboard.jsx'
 import Network from '../pages/admin/Network.jsx'
@@ -23,6 +24,11 @@ const RequireAdmin = ({ children }) => {
   return isAdmin ? children : <Navigate to="/admin-login" replace />
 }
 
+const RequireUser = ({ children }) => {
+  const { isUser } = useAuth()
+  return isUser ? children : <Navigate to="/login" replace />
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -37,6 +43,14 @@ function App() {
         <Route path="/book/charger" element={<SelectCharger />} />
         <Route path="/book/schedule" element={<SelectSchedule />} />
         <Route path="/book/success" element={<BookingSuccess />} />
+        <Route
+          path="/book/my-bookings"
+          element={
+            <RequireUser>
+              <MyBookings />
+            </RequireUser>
+          }
+        />
 
         <Route
           path="/admin"

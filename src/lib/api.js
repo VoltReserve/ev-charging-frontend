@@ -128,6 +128,7 @@ export const adminApi = {
   getUpcomingBookings: () => adminHttp.get('/api/admin/reports/upcoming-bookings'),
   getCompletedBookings: () => adminHttp.get('/api/admin/reports/completed-bookings'),
   getCancelledBookings: () => adminHttp.get('/api/admin/reports/cancelled-bookings'),
+  cancelBooking: (id) => adminHttp.put(`/api/admin/bookings/${id}/cancel`),
   getDateWise: (from, to) => adminHttp.get('/api/admin/reports/date-wise', { params: { from, to } }),
   getUsers: () => adminHttp.get('/api/admin/reports/users'),
   getRegisteredUsers: () => adminHttp.get('/api/admin/users'),
