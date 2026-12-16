@@ -15,6 +15,8 @@ import Reports from '../pages/admin/Reports.jsx'
 import Settings from '../pages/admin/Settings.jsx'
 import Assistant from '../pages/admin/Assistant.jsx'
 import { useAuth } from './context/AuthContext.jsx'
+import OfflineBanner from '../components/OfflineBanner.jsx'
+import PwaUpdateBanner from '../components/PwaUpdateBanner.jsx'
 
 const RequireAdmin = ({ children }) => {
   const { isAdmin } = useAuth()
@@ -24,6 +26,8 @@ const RequireAdmin = ({ children }) => {
 function App() {
   return (
     <BrowserRouter>
+      <OfflineBanner />
+      <PwaUpdateBanner />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/admin-login" element={<AdminLogin />} />
